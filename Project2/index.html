@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This is you.</title>
+<script src="https://d3js.org/d3.v6.js"></script>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.2/dist/p5.sound.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Miniver&family=Monoton&family=Oi&family=Oswald:wght@200..700&family=Unna:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="popup">
+        <img src="popupBG.png" style="position: absolute; top: -90%; left: 0; z-index: -1;">
+        Enter your birthday: <br>
+        <input type="date" id="birthday">
+    </div>
+ 
+    <div class="landing hidden">
+        <div class="BGimg">
+            <img src="bg.png" style="object-fit: cover; position: absolute; top: 0; left: 0; z-index: -1;">
+        </div>
+        <h1 class="title">this is You.</h1>
+       
+        <div class="content">
+            <div style="margin: auto 5%">
+                <button id="current" class="hidden"> Sped up (1,000,000x)</button>
+                <button id="biomass" class="hidden">By Cell Count Ratio</button>
+                <button id="speedup" class="hidden" style="opacity: 0;"> Speed Up </button>
+            </div>
+                <p class="intro"> You are <span id="age"></span> years old. <br> You have been alive for <span id="days"></span> days.</p>
+        </div>
+        <div class="content">
+            <div id="coverimg"><img src="body.png" style="max-height: 100%; margin-left: 0%;"></div>
+            <div id="box1"></div>
+            <div id="info" class="hide"> Hover for more info! </div>
+        </div>
+        <button id="reset" style="opacity: 0.1;"> reset </button>
+
+
+        <script src="script.js"></script>
+        <script src="p5scriptMass.js"></script>
+    </div>
+    <!-- <svg id="tree"></svg> -->
+    <!-- <script type="module" src="./d3test.js"></script> -->
+</body> 
+</html>

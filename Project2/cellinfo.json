@@ -1,0 +1,93 @@
+[
+  {
+    "Cell Type": "Small intestine villus cells",
+    "Cell Count": "1.0e11",
+    "Biomass Percent": "0.05",
+    "Turnover Rate Years": "0.011",
+    "Function": "These cells absorb nutrients from food and form the interface between the digestive tract and the bloodstream. Their rapid turnover helps maintain an effective barrier despite constant mechanical and chemical stress."
+  },
+  {
+    "Cell Type": "Stomach epithelial cells",
+    "Cell Count": "5.0e10",
+    "Biomass Percent": "0.05",
+    "Turnover Rate Years": "0.011",
+    "Function": "These cells line the stomach and secrete mucus that protects tissue from stomach acid. Their extremely fast replacement rate helps prevent damage from the harsh digestive environment."
+  },
+  {
+    "Cell Type": "Bone marrow cells",
+    "Cell Count": "5.0e11",
+    "Biomass Percent": "4.5",
+    "Turnover Rate Years": "0.02",
+    "Function": "Bone marrow contains stem cells and developing blood cells that continuously generate new blood and immune cells. Rapid division is necessary to sustain the body's ongoing demand for circulation and immunity."
+  },
+  {
+    "Cell Type": "Platelets",
+    "Cell Count": "1.0e12",
+    "Biomass Percent": "0.02",
+    "Turnover Rate Years": "0.027",
+    "Function": "Platelets help stop bleeding by forming blood clots at sites of injury. Their short lifespan allows damaged or activated platelets to be continually replaced."
+  },
+  {
+    "Cell Type": "Sperm cells",
+    "Cell Count": "2.0e8",
+    "Biomass Percent": "0.001",
+    "Turnover Rate Years": "0.17",
+    "Function": "Sperm cells carry paternal genetic information for reproduction. They are continuously produced throughout adulthood and represent one of the body's most active cell-production systems."
+  },
+  {
+    "Cell Type": "Red blood cells",
+    "Cell Count": "2.5e13",
+    "Biomass Percent": "2.5",
+    "Turnover Rate Years": "0.33",
+    "Function": "Red blood cells transport oxygen and carbon dioxide throughout the body. Because they lack a nucleus and most organelles, they must be regularly replaced by bone marrow."
+  },
+  {
+    "Cell Type": "Hair follicle cells",
+    "Cell Count": "1.0e10",
+    "Biomass Percent": "0.5",
+    "Turnover Rate Years": "2.0",
+    "Function": "Hair follicle cells generate hair shafts and control hair growth cycles. Their renewal occurs through repeated cycles of growth, rest, and shedding."
+  },
+  {
+    "Cell Type": "Lung cells",
+    "Cell Count": "5.0e10",
+    "Biomass Percent": "1.0",
+    "Turnover Rate Years": "3.0",
+    "Function": "Lung cells facilitate gas exchange between the air and the bloodstream. Their moderate turnover balances tissue repair with the need to preserve delicate respiratory structures."
+  },
+  {
+    "Cell Type": "Skeletal muscle cells",
+    "Cell Count": "3.5e8",
+    "Biomass Percent": "40.0",
+    "Turnover Rate Years": "15.0",
+    "Function": "Skeletal muscle cells generate force and movement throughout the body. Most persist for many years, with repair occurring primarily through satellite stem cells rather than replacement of entire fibers."
+  },
+  {
+    "Cell Type": "Heart cells (cardiomyocytes)",
+    "Cell Count": "2.5e9",
+    "Biomass Percent": "0.5",
+    "Turnover Rate Years": "80.0",
+    "Function": "Heart muscle cells contract continuously to pump blood throughout the body. Their extremely slow renewal rate makes them one of the longest-lived major cell types in the body."
+  },
+  {
+    "Cell Type": "Egg cells (oocytes)",
+    "Cell Count": "3.0e5",
+    "Biomass Percent": "0.001",
+    "Turnover Rate Years": "50.0+",
+    "Function": "Egg cells contain maternal genetic material and support early embryonic development. Most are formed before birth and can remain dormant for decades before being released or lost."
+  },
+  {
+    "Cell Type": "Neurons",
+    "Cell Count": "8.6e10",
+    "Biomass Percent": "2.0",
+    "Turnover Rate Years": "Lifetime",
+    "Function": "Neurons process and transmit information throughout the nervous system. Most neurons in the cerebral cortex persist for an entire lifetime, preserving long-term memories and neural circuits."
+  },
+  {
+    "Cell Type": "Eye lens cells",
+    "Cell Count": "1.0e10",
+    "Biomass Percent": "0.1",
+    "Turnover Rate Years": "Lifetime",
+    "Function": "Lens fiber cells maintain the transparency and focusing power of the eye. Once formed, they remain in place for life and accumulate age-related changes over time."
+  }
+]
