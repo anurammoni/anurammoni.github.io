@@ -53,7 +53,7 @@ overflow-x: hidden;
 }
 
 button {
-  background: #ddb292;   /* same peach color */
+  background: #ddb292;   
   color: rgb(83, 45, 45);
 
   border: none;
@@ -125,8 +125,6 @@ input[type="date"] {
     margin: auto;
 }
 
-/* CHANGED: box1 now fills the space left of the right bar (flex: 1 1 0), so the canvas can be sized to it.
-   It is also top-aligned so its position doesn't depend on its own height. */
 #box1 {
 margin: 0 5%;
 flex: 1 1 0;
@@ -147,7 +145,6 @@ align-self: flex-start;
   cursor: pointer;
 }
 
-/* NEW: the right bar. Its width scales with the window, and it scrolls if the info text is long. */
 #sidebar {
     flex: 0 0 clamp(280px, 26vw, 500px);
     align-self: flex-start;
@@ -155,7 +152,6 @@ align-self: flex-start;
     overflow-y: auto;
 }
 
-/* NEW: navigation list */
 #cellnav {
     display: flex;
     flex-wrap: wrap;
