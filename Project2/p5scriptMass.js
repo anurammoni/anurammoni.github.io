@@ -78,7 +78,7 @@ reset.addEventListener('click', () => {
 });
 
 let sec;
-const S = 30;                
+let S = 20;   // CHANGED: grid size (px per dot). Was fixed at page load; now set by computeS() in setup() and windowResized()                
 const COLS = 36;             // layout width in grid squares
 const ROWS = 22;             // layout height in grid squares
 const LIFESPAN_YEARS = 80;   // how long "Lifetime" cells take to fully darken
@@ -134,14 +134,38 @@ let loaded = false;
 let blocks = [];            // every block drawn this frame, for hover detection
 let layout = { k: 1, ox: 0, oy: 0 };
 
+// NEW: the cell type that is currently selected (null = none), and whether the nav list has been built yet
+let selectedName = null;
+let navBuilt = false;
+
+// NEW: choose the dot spacing S so the whole COLS x ROWS grid fits the space the p5 div has available
+function computeS() {
+  const box = document.getElementById("box1");
+  const availW = box.clientWidth;                                          // width left over beside the right bar
+  const availH = window.innerHeight - box.getBoundingClientRect().top - 40; // height from the top of the div to the window bottom
+  return max(6, floor(min(availW / COLS, availH / ROWS)));
+}
+
 async function setup() {
+  S = computeS();                                   // CHANGED: S is worked out from the window instead of being fixed
   let myCanvas = createCanvas(COLS * S, ROWS * S);  myCanvas.parent("box1");
   myCanvas.mouseOver(() => inside = true);
   myCanvas.mouseOut(() => inside = false);
+  // NEW: clicking a block selects it, clicking the same block again (or anything else) deselects
+  myCanvas.mouseClicked(() => {
+    const b = blockAtMouse();
+    selectCell(b ? b.name : null);
+  });
 
   table = await loadTable("cellinfo.csv", ",", "header"); 
   readTable();
   loaded = true;
+}
+
+// NEW: rescale the whole p5 div whenever the window size changes
+function windowResized() {
+  S = computeS();
+  resizeCanvas(COLS * S, ROWS * S);
 }
 
 function readTable() {
@@ -160,8 +184,8 @@ function readTable() {
   }
 }
 
-function hoveredBlock() {
-  if (!inside) return null;
+// CHANGED: was hoveredBlock(), which only worked while the mouse was over the canvas
+function blockAtMouse() {
   const gx = (mouseX - layout.ox) / layout.k;
   const gy = (mouseY - layout.oy) / layout.k;
   return blocks.find(b => gx >= b.x && gx < b.x + b.w && gy >= b.y && gy < b.y + b.h) || null;
@@ -183,16 +207,11 @@ function draw() {
   if (!loaded) return;         
 //   background(20);
 
-if (realTime == true) {
-    current.style.background = "#d4a786";  
-    speedup.style.background = "#ddb292";
-} else {
-    speedup.style.background = "#d4a786";  
-    current.style.background = "#ddb292";
-}
-
-  const hovered = hoveredBlock();
   const prevBlocks = blocks;
+  // CHANGED: the highlighted block is the selected one (was the hovered one)
+  const selected = selectedName ? prevBlocks.find(b => b.name === selectedName) : null;
+  if (!navBuilt && prevBlocks.length) buildNav();                           // NEW: build the right-bar list once
+  cursor(inside && blockAtMouse() ? "pointer" : "default");                 // NEW: hand cursor over clickable blocks
 
   clear();
   blocks = [];                 // refilled by makeCellType below
@@ -206,9 +225,9 @@ if (realTime == true) {
   }
   noStroke();
 
-   if (hovered) {
+  if (selected) {                                   // CHANGED: was `if (hovered)`
     for (const b of prevBlocks) {
-      if (b.key === hovered.key) {
+      if (b.key === selected.key) {                 // CHANGED: was hovered.key
         fill(b.rgb[0], b.rgb[1], b.rgb[2], 255 * 0.2);  
         rect(b.x, b.y, b.w, b.h, 15);                  
       }
@@ -287,23 +306,15 @@ function makeCellType(name, bw, bh, x, y, c) {
       let delayedSecScale = map(delayedSec, 0, 60, 0, 255);
       c.setAlpha(255-delayedSecScale);
       fill(c);
-      ellipse(x + S * i + S / 2, y + S * j + S / 2, 24, 24);
+      ellipse(x + S * i + S / 2, y + S * j + S / 2, S, S);
     }
   }
 }
 
 function showTip() {
   const info = document.getElementById("info");
-  let name = null;
-  if (inside) {
-    console.log("inside");
-    const gx = (mouseX - layout.ox) / layout.k;
-    const gy = (mouseY - layout.oy) / layout.k;
-    for (const b of blocks) {
-      if (gx >= b.x && gx < b.x + b.w && gy >= b.y && gy < b.y + b.h) { name = b.name; break; }
-    }
-  }
-  if (!name) { info.innerHTML = "The cells in your body are shown here as dots. As the cells in your body grow and renew, they fade out and are replaced by new ones. Hover over them for more information."; return; }
+  const name = selectedName;   // CHANGED: was found from the mouse position; now it is whatever was clicked
+  if (!name) { info.innerHTML = "The cells in your body are shown here as dots. As the cells in your body grow and renew, they fade out and are replaced by new ones. Click on a block, or pick a cell from the list above, for more information."; return; }
 
 function regenPerSecond(countBillions, turnoverYears) {
   return (countBillions * 1e6) / (turnoverYears * 31536);
@@ -313,7 +324,7 @@ function regenPerSecond(countBillions, turnoverYears) {
   const lifetime = d.turnover === Infinity;
 
   info.innerHTML =
-    `<div style="font-size: 3rem;">${name}<hr></div>` +
+    `<div style="font-size: clamp(1.8rem, 3vw, 3rem);">${name}<hr></div>` +
     `<b>Lifespan:</b> ${formatLifespan(d.turnover)}<br>` +
     `<b>Body weight ratio:</b> ${d.biomass}%<br><br>` +
     (lifetime
@@ -329,4 +340,30 @@ function regenPerSecond(countBillions, turnoverYears) {
     info.innerHTML += "<br><br><b>Since you've last visited this site, you've regenerated <span id='regen2' style='background: #E6C8AE; padding: 0 0.25rem;'>0.4%</span> of your body's total " + name + ".</b>";
   }
   info.style.display = "block";
+}
+
+// NEW: builds the right-bar navigation, one button per cell type, using the same names and colors as the blocks
+function buildNav() {
+  const nav = document.getElementById("cellnav");
+  for (const b of blocks) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "navitem";
+    btn.dataset.name = b.name;
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = `<span class="swatch" style="background: rgb(${b.rgb.join(",")})"></span>${b.name}`;
+    btn.addEventListener("click", () => selectCell(b.name));
+    nav.appendChild(btn);
+  }
+  navBuilt = true;
+}
+
+// NEW: selects a cell type (from a canvas click or the nav list). Selecting the same one again deselects it.
+function selectCell(name) {
+  selectedName = (name === selectedName) ? null : name;
+  document.querySelectorAll("#cellnav .navitem").forEach(btn => {
+    const on = btn.dataset.name === selectedName;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on);
+  });
 }
